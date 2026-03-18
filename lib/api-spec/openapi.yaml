@@ -1,15 +1,18 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: CampusPulse API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: events
+    description: Event operations
+  - name: registrations
+    description: Registration operations
 paths:
   /healthz:
     get:
@@ -24,6 +27,162 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /events:
+    get:
+      operationId: listEvents
+      tags: [events]
+      summary: List all events
+      parameters:
+        - name: department
+          in: query
+          schema:
+            type: string
+          required: false
+          description: Filter events by department
+      responses:
+        "200":
+          description: List of events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+    post:
+      operationId: createEvent
+      tags: [events]
+      summary: Create a new event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEventInput"
+      responses:
+        "201":
+          description: Created event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+
+  /events/{id}:
+    get:
+      operationId: getEvent
+      tags: [events]
+      summary: Get a single event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "404":
+          description: Not found
+    put:
+      operationId: updateEvent
+      tags: [events]
+      summary: Update an event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEventInput"
+      responses:
+        "200":
+          description: Updated event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+    delete:
+      operationId: deleteEvent
+      tags: [events]
+      summary: Delete an event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /events/{id}/registrations:
+    get:
+      operationId: listEventRegistrations
+      tags: [registrations]
+      summary: List registrations for an event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Registrations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Registration"
+    post:
+      operationId: registerForEvent
+      tags: [registrations]
+      summary: Register for an event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRegistrationInput"
+      responses:
+        "201":
+          description: Created registration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Registration"
+
+  /departments:
+    get:
+      operationId: listDepartments
+      tags: [events]
+      summary: List unique departments
+      responses:
+        "200":
+          description: List of departments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +193,103 @@ components:
       required:
         - status
 
+    Event:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        department:
+          type: string
+        date:
+          type: string
+        time:
+          type: string
+        venue:
+          type: string
+        registrationLink:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - title
+        - description
+        - department
+        - date
+        - time
+        - venue
+        - registrationLink
+        - createdAt
+
+    CreateEventInput:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        department:
+          type: string
+        date:
+          type: string
+        time:
+          type: string
+        venue:
+          type: string
+        registrationLink:
+          type: string
+      required:
+        - title
+        - description
+        - department
+        - date
+        - time
+        - venue
+        - registrationLink
+
+    Registration:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        rollNo:
+          type: string
+        department:
+          type: string
+        email:
+          type: string
+        eventId:
+          type: integer
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - rollNo
+        - department
+        - email
+        - eventId
+        - createdAt
+
+    CreateRegistrationInput:
+      type: object
+      properties:
+        name:
+          type: string
+        rollNo:
+          type: string
+        department:
+          type: string
+        email:
+          type: string
+      required:
+        - name
+        - rollNo
+        - department
+        - email

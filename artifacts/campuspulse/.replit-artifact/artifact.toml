@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "CampusPulse"
+version = "1.0.0"
+id = "artifacts/campuspulse"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 24838
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/campuspulse run dev"
+
+[services.env]
+PORT = "24838"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/campuspulse", "run", "build"]
+publicDir = "artifacts/campuspulse/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

@@ -1,0 +1,532 @@
+Here is a **complete beginner-friendly step-by-step plan** to build your **CampusPulse – One-Page College Events Hub** using **HTML, CSS, JavaScript, Django, and SQLite**.
+
+---
+
+# 🎓 CampusPulse Project Development Plan (Beginner → Complete)
+
+---
+
+# 🪜 PHASE 1: Understand the Architecture (VERY IMPORTANT)
+
+Before coding, understand the flow:
+
+```
+User (Browser)
+     ↓
+Frontend (HTML, CSS, JS)
+     ↓
+Django Backend (Python)
+     ↓
+Database (SQLite)
+```
+
+**What happens:**
+
+* Admin adds events → stored in database
+* Django fetches events → sends to frontend
+* Students view events → register
+
+---
+
+# 🪜 PHASE 2: Install Required Software
+
+## Step 1: Install Python
+
+Check version:
+
+```
+python --version
+```
+
+If not installed → install Python 3.10+
+
+---
+
+## Step 2: Install Django
+
+```
+pip install django
+```
+
+Check installation:
+
+```
+django-admin --version
+```
+
+---
+
+## Step 3: Install VS Code Extensions
+
+Install:
+
+* Python
+* Django
+* SQLite Viewer
+
+---
+
+# 🪜 PHASE 3: Create Django Project
+
+## Step 1: Create project
+
+```
+django-admin startproject campuspulse
+```
+
+Open folder in VS Code
+
+---
+
+## Step 2: Run server
+
+```
+cd campuspulse
+python manage.py runserver
+```
+
+Open browser:
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+# 🪜 PHASE 4: Create App
+
+App = module for events
+
+```
+python manage.py startapp events
+```
+
+Project structure:
+
+```
+campuspulse/
+    campuspulse/
+    events/
+    manage.py
+```
+
+---
+
+## Step 5: Register app
+
+Open:
+
+```
+campuspulse/settings.py
+```
+
+Add:
+
+```python
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'events',
+]
+```
+
+---
+
+# 🪜 PHASE 5: Create Event Database Model
+
+Open:
+
+```
+events/models.py
+```
+
+Write:
+
+```python
+from django.db import models
+
+class Event(models.Model):
+
+    title = models.CharField(max_length=200)
+
+    description = models.TextField()
+
+    department = models.CharField(max_length=100)
+
+    date = models.DateField()
+
+    time = models.TimeField()
+
+    venue = models.CharField(max_length=200)
+
+    registration_link = models.URLField()
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+```
+
+---
+
+## Step 6: Apply migrations
+
+```
+python manage.py makemigrations
+python manage.py migrate
+```
+
+Database created ✅
+
+---
+
+# 🪜 PHASE 6: Enable Admin Panel
+
+Open:
+
+```
+events/admin.py
+```
+
+Write:
+
+```python
+from django.contrib import admin
+from .models import Event
+
+admin.site.register(Event)
+```
+
+---
+
+## Step 7: Create Admin User
+
+```
+python manage.py createsuperuser
+```
+
+Enter:
+
+```
+username:
+email:
+password:
+```
+
+Run server:
+
+```
+python manage.py runserver
+```
+
+Open:
+
+```
+http://127.0.0.1:8000/admin
+```
+
+Login → Add events manually
+
+---
+
+# 🪜 PHASE 7: Create Frontend Page
+
+Create folders:
+
+```
+events/
+    templates/
+        events/
+            index.html
+```
+
+---
+
+## Step 8: Create View
+
+Open:
+
+```
+events/views.py
+```
+
+Write:
+
+```python
+from django.shortcuts import render
+from .models import Event
+
+def index(request):
+
+    events = Event.objects.all()
+
+    return render(request, 'events/index.html', {'events': events})
+```
+
+---
+
+## Step 9: Connect URL
+
+Create:
+
+```
+events/urls.py
+```
+
+```python
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='index'),
+]
+```
+
+---
+
+Connect to main URL
+
+Open:
+
+```
+campuspulse/urls.py
+```
+
+```python
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('events.urls')),
+]
+```
+
+---
+
+# 🪜 PHASE 8: Create HTML Page
+
+Open:
+
+```
+templates/events/index.html
+```
+
+Basic UI:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>CampusPulse</title>
+
+<style>
+
+body{
+font-family: Arial;
+background-color:#f4f4f4;
+}
+
+.card{
+background:white;
+padding:15px;
+margin:15px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>CampusPulse Events</h1>
+
+{% for event in events %}
+
+<div class="card">
+
+<h2>{{event.title}}</h2>
+
+<p>{{event.description}}</p>
+
+<p>Department: {{event.department}}</p>
+
+<p>Date: {{event.date}}</p>
+
+<p>Time: {{event.time}}</p>
+
+<p>Venue: {{event.venue}}</p>
+
+<a href="{{event.registration_link}}">Register</a>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>
+```
+
+---
+
+# 🪜 PHASE 9: Add CSS Styling
+
+Create:
+
+```
+static/css/style.css
+```
+
+Add styling to improve UI.
+
+---
+
+# 🪜 PHASE 10: Add Event Filter (Beginner Feature)
+
+In view:
+
+```python
+def index(request):
+
+    department = request.GET.get('department')
+
+    if department:
+        events = Event.objects.filter(department=department)
+    else:
+        events = Event.objects.all()
+
+    return render(request,'events/index.html',{'events':events})
+```
+
+---
+
+# 🪜 PHASE 11: Add Registration Feature
+
+Create model:
+
+```python
+class Registration(models.Model):
+
+    name = models.CharField(max_length=100)
+
+    roll_no = models.CharField(max_length=20)
+
+    department = models.CharField(max_length=100)
+
+    event = models.ForeignKey(Event,on_delete=models.CASCADE)
+```
+
+---
+
+# 🪜 PHASE 12: Project Features Checklist
+
+Minimum working features:
+
+✅ Admin can add events
+✅ Events stored in database
+✅ Events displayed on webpage
+✅ Registration link available
+
+Intermediate:
+
+✅ Department filter
+✅ Event cards UI
+✅ Admin panel
+
+Advanced:
+
+✅ Student registration
+✅ Event calendar
+✅ Notifications
+
+---
+
+# 🪜 PHASE 13: Final Project Structure
+
+```
+campuspulse/
+
+    campuspulse/
+
+    events/
+
+        migrations/
+
+        templates/
+
+        static/
+
+        models.py
+
+        views.py
+
+        urls.py
+
+    manage.py
+```
+
+---
+
+# 🪜 PHASE 14: Testing Checklist
+
+Test:
+
+'s
+
+* Add event in admin
+* Check event appears
+* Click registration link
+* Filter by department
+
+---
+
+# 🪜 PHASE 15: Deployment (Optional)
+
+Deploy using:
+
+* PythonAnywhere (easy)
+* Render
+* Railway
+
+---
+
+# 🪜 PHASE 16: Timeline Plan (7 Days Beginner Plan)
+
+Day 1
+Install Python, Django, VS Code
+
+Day 2
+Create project and app
+
+Day 3
+Create database model
+
+Day 4
+Create admin panel
+
+Day 5
+Create frontend
+
+Day 6
+Connect frontend and backend
+
+Day 7
+Testing and styling
+
+---
+
+# 🎯 Final Outcome
+
+You will have:
+
+✔ Fully working web app
+✔ Admin panel
+✔ Event display page
+✔ Database integration
+
+---
+
+If you want, I can also give you a **ready-made full code version (copy-paste project)** or a **step-by-step live coding guide for beginners**.
