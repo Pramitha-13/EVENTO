@@ -16,7 +16,7 @@ export function useAdminAuth() {
   }, []);
 
   const login = (password: string) => {
-    if (password === 'admin123') {
+    if (password === 'Evento@123') {
       localStorage.setItem(AUTH_KEY, 'true');
       setIsAuthenticated(true);
       return true;
