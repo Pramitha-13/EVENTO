@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const AUTH_KEY = 'campuspulse_admin_auth';
+const AUTH_KEY = 'eventoo_admin_auth';
 
 export function useAdminAuth() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);

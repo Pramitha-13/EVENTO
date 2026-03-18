@@ -151,7 +151,7 @@ export default function Admin() {
           <div>
             <h1 className="text-2xl font-display font-bold flex items-center gap-2">
               <ShieldCheck className="w-6 h-6 text-accent" />
-              CampusPulse Admin
+              Eventoo Admin
             </h1>
             <p className="text-primary-foreground/80 text-sm mt-1">Manage university events and registrations</p>
           </div>

@@ -110,7 +110,7 @@ export function AdminEventModal({ event, isOpen, onClose }: AdminEventModalProps
     // The API requires registrationLink. If empty string, pass an empty string or a placeholder if API strictly requires URL.
     const payload = {
       ...data,
-      registrationLink: data.registrationLink || "https://campuspulse.edu/register"
+      registrationLink: data.registrationLink || "https://eventoo.edu/register"
     };
 
     if (isEditing && event) {

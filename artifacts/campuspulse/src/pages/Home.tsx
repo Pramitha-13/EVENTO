@@ -47,7 +47,7 @@ export default function Home() {
               />
             </div>
             <span className="text-xl font-display font-bold text-foreground">
-              Campus<span className="text-primary">Pulse</span>
+              Event<span className="text-primary">oo</span>
             </span>
           </div>
           <Link href="/admin" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5">
@@ -189,9 +189,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded bg-primary flex items-center justify-center">
-              <span className="text-[10px] font-bold text-white">CP</span>
+              <span className="text-[10px] font-bold text-white">EV</span>
             </div>
-            <span className="font-display font-bold text-foreground">CampusPulse</span>
+            <span className="font-display font-bold text-foreground">Eventoo</span>
           </div>
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} University Event Hub. All rights reserved.
