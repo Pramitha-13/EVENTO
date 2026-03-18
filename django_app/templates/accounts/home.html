@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusPulse Django - Home</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef2ff; margin: 0; padding: 40px; }
+        .box { background: white; padding: 24px; border-radius: 10px; max-width: 700px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,.1); }
+        h1 { margin-top: 0; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Welcome to CampusPulse Django</h1>
+        <p>You are logged in as <strong>{{ request.user.username }}</strong>.</p>
+        <p>This is a simple authenticated home page in a Django-based version of your project.</p>
+        <p><a href="{% url 'logout' %}">Logout</a></p>
+    </div>
+</body>
+</html>

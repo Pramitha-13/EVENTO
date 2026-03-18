@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusPulse Django - Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f2f5; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .card { background: white; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 32px; width: 360px; }
+        .card h1 { margin-top: 0; }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; margin-bottom: 4px; }
+        .field input { width: 100%; padding: 8px; border: 1px solid #cbd5e0; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+        .error { color: #b91c1c; margin-bottom: 10px; }
+        .help-link { text-align: center; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Log in</h1>
+        {% if form.errors %}
+            <div class="error">Invalid username or password.</div>
+        {% endif %}
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div class="field">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+            </div>
+            <div class="field">
+                {{ form.password.label_tag }}
+                {{ form.password }}
+            </div>
+            <button type="submit">Sign in</button>
+        </form>
+        <div class="help-link">
+            <a href="{% url 'logout' %}">Logout (Clear session)</a>
+        </div>
+    </div>
+</body>
+</html>
